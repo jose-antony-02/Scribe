@@ -9,7 +9,7 @@ Scribe listens to your meetings on your Windows PC and writes the notes for you.
 ## What the notes look like
 
 ```
-Daily Standup - Mon 23 Nov 2026
+Meeting - Mon 23 Nov 2026
 ===============================
 
 SUMMARY
