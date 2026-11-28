@@ -1,0 +1,68 @@
+SCRIBE - YOUR MEETING-NOTES AGENT
+=================================
+
+Scribe listens to your Teams (or Zoom, Meet...) meetings on your laptop and writes the notes
+for you: a summary, key points, decisions, your action items, simple explanations of any
+jargon, and things to follow up. Nothing joins the call, and the audio never leaves your PC.
+
+Works on: Windows 10/11.
+
+
+SET UP (ONCE, ABOUT 15 MINUTES)
+-------------------------------
+
+1. Install Python
+   https://www.python.org/downloads/
+   On the first screen of the installer, TICK "Add python.exe to PATH".
+
+2. Install Claude Code and log in
+   https://claude.com/claude-code
+   Then open a terminal (Start > type "cmd"), type  claude  and log in with your Claude
+   account. You only do this once. Scribe uses it to write the notes (you need a
+   Claude Pro or Max plan).
+
+3. Unzip this folder somewhere permanent, for example Documents\Scribe
+   (not inside Downloads, where it may get deleted).
+
+4. Double-click  "Setup Scribe.bat"
+   It installs everything and puts a "Scribe" shortcut on your desktop.
+
+
+EVERY MEETING
+-------------
+
+1. Put on headphones and join the meeting.
+2. Double-click "Scribe" on your desktop. Type a title, or just press Enter.
+3. Leave the black window open; you can minimise it. Don't close it with the X.
+4. When the meeting ends, click the Scribe window and press  Ctrl+C.
+5. Wait 1-2 minutes. Your notes open in Notepad.
+
+All meetings are saved in the "meetings" folder inside Scribe:
+   notes.txt       the notes
+   transcript.txt  everything that was said, with times
+
+
+NO CLAUDE ACCOUNT? FREE OFFLINE OPTION
+--------------------------------------
+
+1. Install Ollama: https://ollama.com/download
+2. In a terminal, run:  ollama pull qwen2.5:3b
+   (or a bigger model such as qwen2.5:7b if your PC has 16 GB of RAM or more)
+3. In the Scribe folder, make a file called  .env  containing these two lines:
+      NOTES_ENGINE=ollama
+      OLLAMA_MODEL=qwen2.5:3b
+The notes won't be as good as Claude's, but it's free and 100% offline.
+
+
+PROBLEMS?
+---------
+
+- Notes are empty or say no speech was found: check that Teams uses your default speakers
+  and microphone (Windows Settings > System > Sound).
+- People's voices appear twice in the transcript: use headphones.
+- To check that audio is being recorded: open a terminal in the Scribe folder and run
+     python meeting_notes.py --test
+  while a YouTube video is playing.
+
+Please tell the people in your meeting that you're recording, and check that your company
+allows it.
