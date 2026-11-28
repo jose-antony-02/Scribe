@@ -258,7 +258,7 @@ Open questions, unclear points, or things the reader may want to ask about or co
 Be concise and specific. Use names, numbers, and dates from the transcript. Don't invent anything that isn't supported by the transcript."""
 
 
-def _notes_via_claude_code(user_message):
+def _notes_via_claude_code(system, user_message):
     """Use the logged-in Claude Code CLI in print mode, so no API key is needed."""
     claude = shutil.which("claude")
     if not claude:
@@ -272,7 +272,7 @@ def _notes_via_claude_code(user_message):
             claude = str(exe)
     cmd = [claude, "-p", "--output-format", "text", "--no-session-persistence",
            "--tools", "",  # no tools: it only reads the transcript and writes text
-           "--system-prompt", NOTES_SYSTEM_PROMPT]
+           "--system-prompt", system]
     if os.getenv("CLAUDE_CODE_MODEL"):
         cmd += ["--model", os.environ["CLAUDE_CODE_MODEL"]]
     result = subprocess.run(cmd, input=user_message, capture_output=True, text=True,
@@ -282,7 +282,7 @@ def _notes_via_claude_code(user_message):
     return result.stdout.strip()
 
 
-def _notes_via_api(user_message):
+def _notes_via_api(system, user_message):
     import anthropic
 
     client = anthropic.Anthropic()
@@ -294,7 +294,7 @@ def _notes_via_api(user_message):
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         output_config={"effort": "medium"},
-        system=NOTES_SYSTEM_PROMPT,
+        system=system,
         messages=[{"role": "user", "content": user_message}],
     ) as stream:
         message = stream.get_final_message()
@@ -307,13 +307,13 @@ def _notes_via_api(user_message):
     return notes
 
 
-def _notes_via_ollama(user_message):
+def _notes_via_ollama(system, user_message):
     """Use a local Ollama model. Free and offline, but small models give weaker notes."""
     body = json.dumps({
         "model": OLLAMA_MODEL,
         "stream": False,
         "options": {"num_ctx": 16384},  # room for a ~1 hour transcript
-        "messages": [{"role": "system", "content": NOTES_SYSTEM_PROMPT},
+        "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user_message}],
     }).encode("utf-8")
     request = urllib.request.Request("http://localhost:11434/api/chat", data=body,
@@ -333,7 +333,7 @@ def make_notes(transcript, title, date_str):
         raise ValueError(f"NOTES_ENGINE must be one of {', '.join(NOTE_ENGINES)}, not '{NOTES_ENGINE}'")
     print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
     user_message = f"Meeting: {title}\nDate: {date_str}\n\n<transcript>\n{transcript}\n</transcript>"
-    return NOTE_ENGINES[NOTES_ENGINE](user_message)
+    return NOTE_ENGINES[NOTES_ENGINE](NOTES_SYSTEM_PROMPT, user_message)
 
 
 # --------------------------------------------------------------------- main
