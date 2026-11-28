@@ -262,7 +262,14 @@ def _notes_via_claude_code(user_message):
     """Use the logged-in Claude Code CLI in print mode, so no API key is needed."""
     claude = shutil.which("claude")
     if not claude:
-        raise RuntimeError("Claude Code ('claude') isn't installed or isn't on PATH.")
+        raise RuntimeError("The AI agent ('claude') isn't installed or isn't on PATH.")
+    if claude.lower().endswith(".cmd"):
+        # npm installs a .cmd launcher; going through cmd.exe drops empty arguments (so
+        # `--tools ""` is lost and the agent gets tools) and cuts arguments at newlines.
+        # Call the real executable it points to instead.
+        exe = Path(claude).parent / "node_modules" / "@anthropic-ai" / "claude-code" / "bin" / "claude.exe"
+        if exe.exists():
+            claude = str(exe)
     cmd = [claude, "-p", "--output-format", "text", "--no-session-persistence",
            "--tools", "",  # no tools: it only reads the transcript and writes text
            "--system-prompt", NOTES_SYSTEM_PROMPT]
