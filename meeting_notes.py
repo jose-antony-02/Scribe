@@ -269,6 +269,16 @@ Things still unclear at the END of the meeting that the reader may want to confi
 
 Use names, numbers, and dates from the transcript. Don't invent anything that isn't supported by the transcript."""
 
+REVIEW_SYSTEM_PROMPT = """You are checking meeting notes against the full transcript before they are given to the reader. The rules the notes must follow are below. Read the WHOLE transcript from start to end, then:
+1. Find every task for the reader (their own "Me" lines, and anything assigned to them by name, including mis-spelt versions of their name) and make sure each is in MY TO-DO.
+2. Find every final decision or agreement and make sure it is in DECISIONS.
+3. Remove or correct anything under ASK ABOUT that was answered later in the meeting, and anything in the notes that a later part of the meeting changed.
+4. Remove anything not supported by the transcript.
+Then output the complete corrected notes, in the same plain-text format and sections, and nothing else: no comments about what you changed.
+
+THE RULES THE NOTES FOLLOW:
+""" + NOTES_SYSTEM_PROMPT
+
 
 def _notes_via_claude_code(system, user_message):
     """Use the logged-in Claude Code CLI in print mode, so no API key is needed."""
@@ -356,13 +366,22 @@ NOTE_ENGINES = {"claude-code": _notes_via_claude_code, "api": _notes_via_api, "o
 def make_notes(transcript, title, date_str):
     if NOTES_ENGINE not in NOTE_ENGINES:
         raise ValueError(f"NOTES_ENGINE must be one of {', '.join(NOTE_ENGINES)}, not '{NOTES_ENGINE}'")
-    print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
+    engine = NOTE_ENGINES[NOTES_ENGINE]
     stamps = re.findall(r"^\[(\d+):(\d+)\]", transcript, flags=re.MULTILINE)
     minutes = max((int(m) + int(s) / 60 for m, s in stamps), default=0)
     details = (f"Meeting: {title}\nDate: {date_str}\nMeeting length: about {max(1, round(minutes))} minutes\n"
                f"Reader's name: {READER_NAME or 'not given'}\n")
-    user_message = f"{details}\n<transcript>\n{transcript}\n</transcript>"
-    return NOTE_ENGINES[NOTES_ENGINE](NOTES_SYSTEM_PROMPT, user_message)
+    message = f"{details}\n<transcript>\n{transcript}\n</transcript>"
+
+    print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
+    draft = engine(NOTES_SYSTEM_PROMPT, message)
+    # Second pass: check the draft against the whole transcript so no task or decision is missed.
+    print("Scribe is double-checking the notes against the transcript...")
+    try:
+        return engine(REVIEW_SYSTEM_PROMPT, f"{message}\n\n<draft_notes>\n{draft}\n</draft_notes>")
+    except Exception as exc:
+        print(f"  Double-check failed ({exc}); keeping the first draft.")
+        return draft
 
 
 # --------------------------------------------------------------------- main
