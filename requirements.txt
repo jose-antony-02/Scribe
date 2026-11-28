@@ -1,0 +1,6 @@
+anthropic
+faster-whisper
+soundcard
+soundfile
+numpy
+python-dotenv

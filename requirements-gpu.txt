@@ -1,0 +1,3 @@
+# Only for PCs with an NVIDIA graphics card: lets Whisper transcribe on the GPU (much faster).
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
