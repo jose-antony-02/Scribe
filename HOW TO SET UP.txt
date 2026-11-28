@@ -51,7 +51,7 @@ NO CLAUDE ACCOUNT? FREE OFFLINE OPTION
 3. In the Scribe folder, make a file called  .env  containing these two lines:
       NOTES_ENGINE=ollama
       OLLAMA_MODEL=qwen2.5:3b
-The notes won't be as good as Claude's, but it's free and 100% offline.
+The notes won't be as good as with the default option, but it's free and 100% offline.
 
 
 PROBLEMS?

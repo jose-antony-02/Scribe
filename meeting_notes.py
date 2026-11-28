@@ -7,8 +7,8 @@ Usage:
     python meeting_notes.py --redo <folder>      # re-run transcription + notes on an earlier recording
     python meeting_notes.py --test               # record 5 seconds to check audio capture
 
-Audio never leaves the PC: Whisper runs locally. Only the text transcript goes to Claude
-(or nowhere at all, with NOTES_ENGINE=ollama).
+Audio never leaves the PC: Whisper runs locally. Only the text transcript goes to the notes
+engine (or nowhere at all, with NOTES_ENGINE=ollama).
 """
 
 __version__ = "1.0.0"

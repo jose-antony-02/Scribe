@@ -3,7 +3,7 @@
 Scribe listens to your meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
 
 - **Nothing joins the call.** Scribe records what your PC hears, so no bot appears in the meeting.
-- **Your audio stays on your PC.** Transcription runs locally. Only the text transcript is sent to Claude to write the notes, and with the offline option nothing leaves your PC at all.
+- **Your audio stays on your PC.** Transcription runs locally. Only the text transcript is sent to an AI model to write the notes, and with the offline option nothing leaves your PC at all.
 - **Helps you catch what you missed.** Besides the summary, the notes explain jargon and anything that was discussed too quickly.
 
 ## What the notes look like
@@ -38,7 +38,7 @@ THINGS TO FOLLOW UP
 
 ```
  Meeting audio (speakers) ► others.wav ─┐
-                                        ├─► Whisper (local) ─► transcript.txt ─► Claude ─► notes.txt
+                                        ├─► Whisper (local) ─► transcript.txt ─► AI model ─► notes.txt
  Your microphone ─────────► me.wav ─────┘    GPU if available     "Me" / "Others"
 ```
 

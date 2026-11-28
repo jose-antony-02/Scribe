@@ -7,6 +7,6 @@ First release.
 - Records the meeting from your PC as two tracks: your microphone ("Me") and the computer's audio ("Others"). Nothing joins the call.
 - Transcribes locally with Whisper (faster-whisper). Uses an NVIDIA GPU when there is one, and falls back to the CPU.
 - Writes the notes to `notes.txt` with these sections: summary, key points, decisions, action items (yours first), plain-language explanations of jargon, and things to follow up.
-- Three ways to write the notes: Claude Code (default, no API key), the Claude API, or a local Ollama model (fully offline).
+- Three ways to write the notes: a logged-in AI assistant (default, no API key), an API key, or a local Ollama model (fully offline).
 - Handles mostly-English meetings with occasional Hindi words.
 - One-click setup (`Setup Scribe.bat`) with a desktop shortcut, and `--redo` to re-run the notes for an earlier recording.
