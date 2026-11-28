@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-11-28
+
+- Docs refer to meetings generically, since Scribe works with any meeting app.
+- Docs describe the notes step as an AI model. The tool to install is named only in the setup steps.
+
 ## 1.0.0 - 2026-11-28
 
 First release.
