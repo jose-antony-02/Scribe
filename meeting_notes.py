@@ -19,6 +19,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -272,13 +273,26 @@ def _notes_via_claude_code(system, user_message):
             claude = str(exe)
     cmd = [claude, "-p", "--output-format", "text", "--no-session-persistence",
            "--tools", "",  # no tools: it only reads the transcript and writes text
-           "--system-prompt", system]
+           # The agent's auto-memory would otherwise make it try to read a memory file first.
+           "--settings", json.dumps({"autoMemoryEnabled": False})]
     if os.getenv("CLAUDE_CODE_MODEL"):
         cmd += ["--model", os.environ["CLAUDE_CODE_MODEL"]]
-    result = subprocess.run(cmd, input=user_message, capture_output=True, text=True,
-                            encoding="utf-8", timeout=900)
+    if claude.lower().endswith(".exe"):
+        # Replace the agent's own (coding) system prompt with Scribe's instructions.
+        cmd += ["--system-prompt", system]
+        prompt = user_message
+    else:
+        # A .cmd launcher would cut a multi-line argument at the first newline, so the
+        # instructions go in through stdin with the transcript instead.
+        prompt = f"<instructions>\n{system}\n</instructions>\n\n{user_message}"
+    # Run from an empty folder, so the agent doesn't pick up the project instructions, memory,
+    # or settings of whatever folder Scribe happens to sit inside.
+    work_dir = Path(tempfile.gettempdir()) / "scribe-notes"
+    work_dir.mkdir(exist_ok=True)
+    result = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                            encoding="utf-8", timeout=900, cwd=work_dir)
     if result.returncode != 0 or not result.stdout.strip():
-        raise RuntimeError(f"Claude Code failed: {(result.stderr or result.stdout).strip()[:500]}")
+        raise RuntimeError(f"The AI agent failed: {(result.stderr or result.stdout).strip()[:500]}")
     return result.stdout.strip()
 
 
