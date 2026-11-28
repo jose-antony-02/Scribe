@@ -41,8 +41,8 @@ load_dotenv(BASE_DIR / ".env")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")  # Whisper model download noise on Windows
 
 # How the notes get written:
-#   claude-code  - your logged-in Claude Code (Claude subscription, no API key)   [default]
-#   api          - the Claude API (needs ANTHROPIC_API_KEY)
+#   claude-code  - your logged-in AI agent (subscription, no API key)   [default]
+#   api          - the AI model's API (needs ANTHROPIC_API_KEY)
 #   ollama       - a local Ollama model (fully offline, lower quality on small models)
 NOTES_ENGINE = os.getenv("NOTES_ENGINE", "claude-code")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
@@ -281,7 +281,7 @@ THE RULES THE NOTES FOLLOW:
 
 
 def _notes_via_claude_code(system, user_message):
-    """Use the logged-in Claude Code CLI in print mode, so no API key is needed."""
+    """Use the logged-in AI agent CLI in print mode, so no API key is needed."""
     claude = shutil.which("claude")
     if not claude:
         raise RuntimeError("The AI agent ('claude') isn't installed or isn't on PATH.")
@@ -335,7 +335,7 @@ def _notes_via_api(system, user_message):
         message = stream.get_final_message()
 
     if message.stop_reason == "refusal":
-        raise RuntimeError("Claude declined to process this transcript.")
+        raise RuntimeError("The AI model declined to process this transcript.")
     notes = "".join(block.text for block in message.content if block.type == "text").strip()
     if message.stop_reason == "max_tokens":
         notes += "\n\n(Notes were cut off because they hit the length limit.)"
