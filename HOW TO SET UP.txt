@@ -1,7 +1,7 @@
 SCRIBE - YOUR MEETING-NOTES AGENT
 =================================
 
-Scribe listens to your Teams (or Zoom, Meet...) meetings on your laptop and writes the notes
+Scribe listens to your meetings on your laptop and writes the notes
 for you: a summary, key points, decisions, your action items, simple explanations of any
 jargon, and things to follow up. Nothing joins the call, and the audio never leaves your PC.
 
@@ -57,7 +57,7 @@ The notes won't be as good as Claude's, but it's free and 100% offline.
 PROBLEMS?
 ---------
 
-- Notes are empty or say no speech was found: check that Teams uses your default speakers
+- Notes are empty or say no speech was found: check that your meeting app uses your default speakers
   and microphone (Windows Settings > System > Sound).
 - People's voices appear twice in the transcript: use headphones.
 - To check that audio is being recorded: open a terminal in the Scribe folder and run

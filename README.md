@@ -1,6 +1,6 @@
 # 📝 Scribe: your meeting-notes agent
 
-Scribe listens to your Teams, Zoom or Google Meet meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
+Scribe listens to your meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
 
 - **Nothing joins the call.** Scribe records what your PC hears, so no bot appears in the meeting.
 - **Your audio stays on your PC.** Transcription runs locally. Only the text transcript is sent to Claude to write the notes, and with the offline option nothing leaves your PC at all.
@@ -37,7 +37,7 @@ THINGS TO FOLLOW UP
 ## How it works
 
 ```
- Teams audio (speakers) ──► others.wav ─┐
+ Meeting audio (speakers) ► others.wav ─┐
                                         ├─► Whisper (local) ─► transcript.txt ─► Claude ─► notes.txt
  Your microphone ─────────► me.wav ─────┘    GPU if available     "Me" / "Others"
 ```
@@ -101,7 +101,7 @@ To change settings, copy `.env.example` to `.env` and edit it.
 
 | Problem | Fix |
 |---|---|
-| "No speech was found" | Make sure Teams uses your **default** speakers and microphone (Windows Settings → System → Sound). Run `--test` while a video plays. |
+| "No speech was found" | Make sure your meeting app uses your **default** speakers and microphone (Windows Settings → System → Sound). Run `--test` while a video plays. |
 | Other people appear twice in the transcript | Use headphones, so your mic doesn't pick up the speakers. |
 | Transcription is slow | No NVIDIA GPU means CPU transcription. Use `WHISPER_MODEL=base` for speed. |
 | "Claude Code failed" | Run `claude` in a terminal and check that you're logged in. Your recording is saved, so re-run with `--redo`. |

@@ -1,4 +1,4 @@
-"""Scribe: a meeting-notes agent. Records a Teams (or any) meeting from this PC,
+"""Scribe: a meeting-notes agent. Records a meeting from this PC,
 transcribes it locally, and turns it into notes.
 
 Usage:
