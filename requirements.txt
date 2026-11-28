@@ -1,6 +1,6 @@
 anthropic
 faster-whisper
-soundcard
+pyaudiowpatch
 soundfile
 numpy
 python-dotenv

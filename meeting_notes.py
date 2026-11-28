@@ -23,7 +23,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-import warnings
 from datetime import datetime
 from pathlib import Path
 
@@ -53,64 +52,117 @@ WHISPER_LANGUAGE = os.getenv("WHISPER_LANGUAGE", "en")
 
 # ---------------------------------------------------------------- recording
 
-def _record_source(device, path, stop, start_time, errors):
-    """Record one audio source to a WAV file until `stop` is set.
+def _to_mono_16k(samples, channels, rate):
+    """Downmix interleaved float32 audio to mono and resample it to SAMPLE_RATE."""
+    mono = samples.reshape(-1, channels).mean(axis=1) if channels > 1 else samples
+    if rate == SAMPLE_RATE or not len(mono):
+        return mono.astype("float32")
+    n_out = int(round(len(mono) * SAMPLE_RATE / rate))
+    return np.interp(np.linspace(0, len(mono) - 1, n_out), np.arange(len(mono)), mono).astype("float32")
 
-    WASAPI loopback delivers no frames while nothing is playing, so the writer pads with
-    silence to keep each file in step with the wall clock. That keeps the two tracks aligned.
+
+def _open_stream(pa, device, chunks):
+    """Open a WASAPI input stream that pushes raw audio blocks into the `chunks` queue."""
+    import pyaudiowpatch as pyaudio
+
+    rate, channels = int(device["defaultSampleRate"]), int(device["maxInputChannels"])
+
+    def on_audio(data, frame_count, time_info, status):
+        chunks.put(data)
+        return (None, pyaudio.paContinue)
+
+    stream = pa.open(format=pyaudio.paFloat32, channels=channels, rate=rate, input=True,
+                     input_device_index=device["index"], frames_per_buffer=int(rate * CHUNK_SECONDS),
+                     stream_callback=on_audio)
+    return stream, rate, channels
+
+
+def _write_track(chunks, channels, rate, path, stop, start_time, errors):
+    """Write the audio from `chunks` to a 16 kHz mono WAV file until `stop` is set.
+
+    WASAPI loopback delivers no audio while nothing is playing, so silence is padded in to
+    keep each file in step with the wall clock. That keeps the two tracks aligned.
+    This thread only writes files; all audio-device calls stay on the main thread.
     """
+    import queue
+
     try:
-        block = int(SAMPLE_RATE * CHUNK_SECONDS)
-        with sf.SoundFile(path, "w", SAMPLE_RATE, 1, "PCM_16") as out, \
-                device.recorder(samplerate=SAMPLE_RATE, channels=1) as rec:
+        with sf.SoundFile(path, "w", SAMPLE_RATE, 1, "PCM_16") as out:
             written = 0
-            while not stop.is_set():
-                data = rec.record(numframes=block).reshape(-1)
+            while True:
+                try:
+                    raw = chunks.get(timeout=CHUNK_SECONDS)
+                except queue.Empty:
+                    if stop.is_set():
+                        break
+                    raw = b""
+                data = _to_mono_16k(np.frombuffer(raw, dtype="float32"), channels, rate)
                 behind = int((time.monotonic() - start_time) * SAMPLE_RATE) - written - len(data)
-                if behind > SAMPLE_RATE:
+                if behind > SAMPLE_RATE and not stop.is_set():
                     out.write(np.zeros(behind, dtype="float32"))
                     written += behind
-                out.write(data)
-                written += len(data)
+                if len(data):
+                    out.write(data)
+                    written += len(data)
     except Exception as exc:  # surfaced by the main thread
         errors.append(f"{path.name}: {exc}")
 
 
 def record(folder, max_seconds=None):
-    """Record the speakers (other people) and the microphone (you) into two files."""
-    import soundcard as sc
+    """Record the speakers (other people) and the microphone (you) into two files.
 
-    # Loopback reports a "discontinuity" whenever playback starts or stops; it's harmless.
-    warnings.filterwarnings("ignore", category=sc.SoundcardRuntimeWarning)
-    speaker = sc.default_speaker()
-    loopback = sc.get_microphone(id=str(speaker.name), include_loopback=True)
-    mic = sc.default_microphone()
-    print(f"  Others  <- {speaker.name}")
-    print(f"  You     <- {mic.name}")
+    Both are recorded with PyAudioWPatch (WASAPI). soundcard is not used: its loopback, and
+    running it alongside PortAudio, crash the process with heap corruption on Realtek drivers.
+    """
+    import queue
+    import pyaudiowpatch as pyaudio
+
+    pa = pyaudio.PyAudio()
+    try:
+        wasapi = pa.get_host_api_info_by_type(pyaudio.paWASAPI)
+        if wasapi["defaultInputDevice"] < 0:
+            raise RuntimeError("no microphone found")
+        mic = pa.get_device_info_by_index(wasapi["defaultInputDevice"])
+        loopback = pa.get_default_wasapi_loopback()
+    except Exception as exc:
+        pa.terminate()
+        raise RuntimeError(f"Couldn't find your audio devices for recording ({exc})") from exc
+    print(f"  Others  <- {loopback['name']}")
+    print(f"  You     <- {mic['name']}")
 
     stop = threading.Event()
     errors = []
+    streams, threads = [], []
     start = time.monotonic()
-    threads = [
-        threading.Thread(target=_record_source, args=(loopback, folder / "others.wav", stop, start, errors)),
-        threading.Thread(target=_record_source, args=(mic, folder / "me.wav", stop, start, errors)),
-    ]
-    for t in threads:
-        t.start()
-
-    print("\nScribe is listening... press Ctrl+C when the meeting ends.\n")
     try:
-        while not stop.is_set():
-            elapsed = time.monotonic() - start
-            print(f"\r  {int(elapsed // 60):02d}:{int(elapsed % 60):02d} recorded", end="", flush=True)
-            if errors or (max_seconds and elapsed >= max_seconds):
-                break
-            time.sleep(1)
-    except KeyboardInterrupt:
-        pass
-    stop.set()
-    for t in threads:
-        t.join()
+        # Open the devices one at a time, here on the main thread.
+        for device, name in ((loopback, "others.wav"), (mic, "me.wav")):
+            chunks = queue.Queue()
+            stream, rate, channels = _open_stream(pa, device, chunks)
+            streams.append(stream)
+            threads.append(threading.Thread(target=_write_track,
+                                            args=(chunks, channels, rate, folder / name, stop, start, errors)))
+        for t in threads:
+            t.start()
+
+        print("\nScribe is listening... press Ctrl+C when the meeting ends.\n")
+        try:
+            while True:
+                elapsed = time.monotonic() - start
+                print(f"\r  {int(elapsed // 60):02d}:{int(elapsed % 60):02d} recorded", end="", flush=True)
+                if errors or (max_seconds and elapsed >= max_seconds):
+                    break
+                time.sleep(1)
+        except KeyboardInterrupt:
+            pass
+    finally:
+        for stream in streams:  # stop the audio first, so the writers can drain and finish
+            stream.stop_stream()
+            stream.close()
+        stop.set()
+        for t in threads:
+            t.join()
+        pa.terminate()
     print("\n\nRecording stopped.")
     if errors:
         raise RuntimeError("Audio capture failed: " + "; ".join(errors))
