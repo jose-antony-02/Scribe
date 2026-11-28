@@ -47,12 +47,12 @@ rem --- 4. Who writes the notes ------------------------------------------------
 echo.
 where claude >nul 2>&1
 if errorlevel 1 (
-    echo  [!] Claude Code is not installed. Scribe uses it to write the notes.
+    echo  [!] The AI agent is not installed. Scribe uses it to write the notes.
     echo      Install it from https://claude.com/claude-code , then open a terminal,
-    echo      type  claude  and log in once with your Claude account.
-    echo      No Claude account? See "HOW TO SET UP.txt" for the free offline option.
+    echo      type  claude  and log in once.
+    echo      No subscription? See "HOW TO SET UP.txt" for the free offline option.
 ) else (
-    echo  [OK] Claude Code found. If you've never used it, open a terminal, type  claude  and log in once.
+    echo  [OK] AI agent found. If you've never used it, open a terminal, type  claude  and log in once.
 )
 
 rem --- 5. Desktop shortcut ---------------------------------------------------
