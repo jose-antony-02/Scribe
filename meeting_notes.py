@@ -374,14 +374,36 @@ def make_notes(transcript, title, date_str):
     message = f"{details}\n<transcript>\n{transcript}\n</transcript>"
 
     print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
-    draft = engine(NOTES_SYSTEM_PROMPT, message)
+    draft = _write_checked(engine, NOTES_SYSTEM_PROMPT, message)
+    if draft is None:
+        raise RuntimeError("The AI agent didn't return notes (twice). Try again with --redo.")
     # Second pass: check the draft against the whole transcript so no task or decision is missed.
     print("Scribe is double-checking the notes against the transcript...")
     try:
-        return engine(REVIEW_SYSTEM_PROMPT, f"{message}\n\n<draft_notes>\n{draft}\n</draft_notes>")
+        reviewed = _write_checked(engine, REVIEW_SYSTEM_PROMPT,
+                                  f"{message}\n\n<draft_notes>\n{draft}\n</draft_notes>")
     except Exception as exc:
         print(f"  Double-check failed ({exc}); keeping the first draft.")
         return draft
+    if reviewed is None:
+        print("  Double-check didn't return notes; keeping the first draft.")
+        return draft
+    return reviewed
+
+
+def _looks_like_notes(text):
+    """True if the reply is notes (has the SUMMARY heading), not a chat reply or a refusal."""
+    return re.search(r"^SUMMARY\s*$", text, flags=re.MULTILINE) is not None
+
+
+def _write_checked(engine, system, message, attempts=2):
+    """Ask for notes, retrying once if the reply isn't notes. Returns None if both tries fail."""
+    for attempt in range(attempts):
+        text = engine(system, message)
+        if _looks_like_notes(text):
+            return text
+        print(f"  The reply wasn't notes (try {attempt + 1} of {attempts}): {text.strip()[:120]!r}")
+    return None
 
 
 # --------------------------------------------------------------------- main
