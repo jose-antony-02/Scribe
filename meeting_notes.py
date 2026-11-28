@@ -16,6 +16,7 @@ __version__ = "1.0.1"
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,8 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3:mini")
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
 # "en" handles mostly-English meetings with occasional Hindi words best; set to "auto" to let Whisper detect.
 WHISPER_LANGUAGE = os.getenv("WHISPER_LANGUAGE", "en")
+# Your first name, so tasks given to you by name ("Jose, can you...") land in your to-do list.
+READER_NAME = os.getenv("READER_NAME", "")
 
 
 # ---------------------------------------------------------------- recording
@@ -346,7 +349,11 @@ def make_notes(transcript, title, date_str):
     if NOTES_ENGINE not in NOTE_ENGINES:
         raise ValueError(f"NOTES_ENGINE must be one of {', '.join(NOTE_ENGINES)}, not '{NOTES_ENGINE}'")
     print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
-    user_message = f"Meeting: {title}\nDate: {date_str}\n\n<transcript>\n{transcript}\n</transcript>"
+    stamps = re.findall(r"^\[(\d+):(\d+)\]", transcript, flags=re.MULTILINE)
+    minutes = max((int(m) + int(s) / 60 for m, s in stamps), default=0)
+    details = (f"Meeting: {title}\nDate: {date_str}\nMeeting length: about {max(1, round(minutes))} minutes\n"
+               f"Reader's name: {READER_NAME or 'not given'}\n")
+    user_message = f"{details}\n<transcript>\n{transcript}\n</transcript>"
     return NOTE_ENGINES[NOTES_ENGINE](NOTES_SYSTEM_PROMPT, user_message)
 
 
