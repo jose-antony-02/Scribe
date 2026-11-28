@@ -1,0 +1,4 @@
+* text=auto
+# Windows batch files break if checked out with LF line endings
+*.bat text eol=crlf
+*.txt text eol=crlf

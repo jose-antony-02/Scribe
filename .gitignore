@@ -1,0 +1,14 @@
+﻿# Personal settings and keys
+.env
+
+# Meeting recordings, transcripts and notes: private, never commit
+meetings/
+
+# Build output
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
