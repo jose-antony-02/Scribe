@@ -11,7 +11,7 @@ Audio never leaves the PC: Whisper runs locally. Only the text transcript goes t
 engine (or nowhere at all, with NOTES_ENGINE=ollama).
 """
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 import argparse
 import json

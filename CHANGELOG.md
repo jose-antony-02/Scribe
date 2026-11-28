@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 - 2026-11-28
+
+Fixes:
+
+- Recording no longer crashes when sound is playing. Both tracks are now recorded with PyAudioWPatch.
+- The notes no longer come out as chat, in Markdown, or with sections missing. The AI agent now gets the full instructions on Windows and runs with no tools, in an empty folder, with its memory off.
+- A reply that isn't notes is never saved. Scribe asks again, or keeps the first draft.
+
+Better notes:
+
+- New, shorter format: summary, my to-do, decisions, key points, others will do, explained, ask about.
+- Your own tasks are never cut. Set `READER_NAME` so tasks given to you by name are recognised, even when mis-spelt.
+- The length follows the meeting, so long meetings don't lose points.
+- A second pass checks the notes against the whole transcript and adds anything missed.
+- Questions answered later in the meeting show as decisions, not open questions.
+- Speaker echo picked up by your microphone is no longer counted as you speaking.
+
 ## 1.0.1 - 2026-11-28
 
 - Docs refer to meetings generically, since Scribe works with any meeting app.
