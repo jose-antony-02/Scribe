@@ -4,7 +4,7 @@ Scribe listens to your meetings on your Windows PC and writes the notes for you.
 
 - **Nothing joins the call.** Scribe records what your PC hears, so no bot appears in the meeting.
 - **Your audio stays on your PC.** Transcription runs locally. Only the text transcript is sent to an AI model to write the notes, and with the offline option nothing leaves your PC at all.
-- **Helps you catch what you missed.** Besides the summary, the notes explain jargon and anything that was discussed too quickly.
+- **Short, and nothing of yours is missed.** Your own tasks come first and are never cut. The notes are double-checked against the whole transcript, and they explain jargon in plain words.
 
 ## What the notes look like
 
@@ -13,38 +13,40 @@ Meeting - Mon 23 Nov 2026
 ===============================
 
 SUMMARY
-Short status update on the payments project. Yesterday's staging deployment failed because ...
+Short status update on the payments project. The release moves to next Monday because
+yesterday's staging deployment failed.
 
-KEY POINTS
-- Staging deployment failed: the CI pipeline hit a rate limit on the container registry.
-- The release moves to next Monday.
+MY TO-DO
+[ ] Send the updated test plan to QA by Tuesday (asked by Ravi).
 
 DECISIONS
 - Move the release to next Monday.
 
-ACTION ITEMS
-[ ] (YOU) Send the updated test plan to QA by Tuesday.
-[ ] Priya: Add caching to the CI pipeline by Wednesday.
+KEY POINTS
+- Staging deployment failed: the CI pipeline hit a rate limit on the container registry.
+
+OTHERS WILL DO
+- Priya: add caching to the CI pipeline by Wednesday.
 
 EXPLAINED
-- Rate limit: a cap on how many requests you can make to a service in a given time. The pipeline
-  made too many requests to the registry and got blocked, which caused the failure.
+- Rate limit: a cap on how many requests you can make to a service in a given time.
 
-THINGS TO FOLLOW UP
-- Confirm who owns the Thursday SLA review.
+ASK ABOUT
+- Who owns the Thursday SLA review.
 ```
 
 ## How it works
 
 ```
  Meeting audio (speakers) ► others.wav ─┐
-                                        ├─► Whisper (local) ─► transcript.txt ─► AI model ─► notes.txt
+                                        ├─► Whisper (local) ─► transcript.txt ─► AI agent ─► check ─► notes.txt
  Your microphone ─────────► me.wav ─────┘    GPU if available     "Me" / "Others"
 ```
 
 1. **Record.** Two tracks are captured at once: the computer's audio (everyone else) and your microphone (you). This is how the transcript knows which lines are yours.
 2. **Transcribe.** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) turns the audio into timestamped text on your PC.
-3. **Write notes.** The transcript goes to the notes engine you choose (see [Settings](#settings)), which writes plain-text notes in a fixed format.
+3. **Write notes.** The transcript goes to the notes engine you choose (see [Settings](#settings)), which writes plain-text notes in a fixed format. The notes grow with the meeting: a 10-minute call gets a few lines, an hour gets more.
+4. **Double-check.** A second pass reads the whole transcript again and adds any of your tasks or decisions the first draft missed. Questions that were answered later in the meeting are shown as decisions, not as open questions.
 
 ## Quick start
 
@@ -53,6 +55,7 @@ You need **Windows 10 or 11** and **Python 3.10+**. When installing Python, tick
 1. Install [Claude Code](https://claude.com/claude-code), then run `claude` in a terminal once and log in. This needs a Claude Pro or Max plan. No plan? Use the [offline option](#settings).
 2. Download this repo (**Code → Download ZIP**, or a zip from **Releases**) and unzip it somewhere permanent, such as `Documents\Scribe`.
 3. Double-click **`Setup Scribe.bat`**. It installs everything, downloads the speech model (about 500 MB) and adds a **Scribe** shortcut to your desktop.
+4. Copy `.env.example` to `.env` and set `READER_NAME` to your first name, so tasks people give you by name land in your to-do list.
 
 Non-technical friends can follow **[HOW TO SET UP.txt](HOW%20TO%20SET%20UP.txt)**, which has the same steps in plain language.
 
@@ -90,7 +93,8 @@ To change settings, copy `.env.example` to `.env` and edit it.
 
 | Setting | Default | Options |
 |---|---|---|
-| `NOTES_ENGINE` | `claude-code` | `claude-code`: your logged-in Claude Code, no API key.<br>`api`: the Claude API, needs `ANTHROPIC_API_KEY`.<br>`ollama`: a local model, fully offline. |
+| `READER_NAME` | *(empty)* | Your first name. Tasks given to you by name, even when speech recognition mis-spells it, go in your to-do list |
+| `NOTES_ENGINE` | `claude-code` | `claude-code`: your logged-in AI agent, no API key.<br>`api`: the AI model's API, needs `ANTHROPIC_API_KEY`.<br>`ollama`: a local model, fully offline. |
 | `CLAUDE_CODE_MODEL` | *(your default)* | e.g. `opus`, `sonnet` |
 | `ANTHROPIC_API_KEY`, `CLAUDE_MODEL` | `claude-opus-5-5` | For `NOTES_ENGINE=api` |
 | `OLLAMA_MODEL` | `phi3:mini` | Any model from `ollama list`. `qwen2.5:3b` or larger is recommended |
@@ -102,9 +106,11 @@ To change settings, copy `.env.example` to `.env` and edit it.
 | Problem | Fix |
 |---|---|
 | "No speech was found" | Make sure your meeting app uses your **default** speakers and microphone (Windows Settings → System → Sound). Run `--test` while a video plays. |
-| Other people appear twice in the transcript | Use headphones, so your mic doesn't pick up the speakers. |
+| Other people appear twice in the transcript | Use headphones, so your mic doesn't pick up the speakers. The notes already ignore these echo lines. |
 | Transcription is slow | No NVIDIA GPU means CPU transcription. Use `WHISPER_MODEL=base` for speed. |
-| "Claude Code failed" | Run `claude` in a terminal and check that you're logged in. Your recording is saved, so re-run with `--redo`. |
+| "The AI agent failed" or "didn't return notes" | Run `claude` in a terminal and check that you're logged in. Your recording is saved, so re-run with `--redo`. |
+| "failed to allocate memory" | Your PC is low on memory. Restart it, then re-run with `--redo`. |
+| Recording crashes as soon as sound plays | Run `Setup Scribe.bat` again, so the current audio package (PyAudioWPatch) is installed. |
 | Wrong words or names | Try `WHISPER_MODEL=medium`. |
 
 ## Sharing with someone
