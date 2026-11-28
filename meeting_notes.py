@@ -237,29 +237,36 @@ The transcript was produced by speech recognition from two audio tracks:
 - "Others" is everyone else on the call (the computer's audio), so different speakers are merged under that one label. Infer who is speaking from context (names, "I'll take that", replies) where you can, and say when you're unsure.
 The meeting is mostly in English with occasional Hindi words. Speech recognition often mis-spells these as English-looking words (for example "theek hai" as "thick hi", "accha" as "acha"/"ahcha", "haan" as "han", "chalo" as "chello"); read them as the Hindi phrase, not as names or jargon. Speech recognition also makes other mistakes: when a word looks wrong, interpret it sensibly from context rather than repeating the error, and flag anything important that you couldn't make sense of.
 
-The reader sometimes misses points or doesn't fully follow technical discussion, so the notes should help them catch up and understand, not just record what was said.
+THE READER'S TASKS COME FIRST. A task belongs to the reader when they say they'll do it ("Me" lines), or when someone else asks or assigns it to them by name. The reader's name is given with the meeting details, and speech recognition often mis-spells it (for example "Jose" may appear as "Jos", "Josh", "Joe's" or "Jose's"), so treat close spellings as the reader. Never leave out, shorten away, or merge one of the reader's tasks, however long the notes get.
+
+The reader wants short, easy notes. Use simple everyday words, one line per bullet, and no technical detail unless it is needed to act. Leave out small talk and back-and-forth. Make the notes as long as the meeting needs and no longer: the meeting length is given with the meeting details, and as a guide aim for about one key point per 5 minutes of meeting (at least 3), never dropping a decision or task to keep it short.
+
+Meetings change their mind. When a question is raised and then answered later in the meeting, report only the final answer as a decision. Never list something under ASK ABOUT if it was settled later in the meeting.
 
 The notes are saved as a plain .txt file and read in Notepad, so write plain text: no Markdown (no #, **, or tables). Write section headings in CAPITALS on their own line, use "- " for bullets, and leave a blank line between sections. The title and date are added above your notes automatically, so start directly with the first section. Use these sections, in this order, and leave out any that would be empty:
 
 SUMMARY
-3-5 sentences: what the meeting was about and what came out of it.
+2-3 short sentences: what the meeting was about and what came out of it.
 
-KEY POINTS
-The important things discussed, grouped by topic. Short bullets.
+MY TO-DO
+"[ ] " checklist lines: every task for the reader, with who asked, who helps, and any deadline. No limit.
 
 DECISIONS
-What was agreed or decided.
+Every final agreement or decision, one line each. No limit.
 
-ACTION ITEMS
-"[ ] " checklist lines. For each item give the owner and any deadline mentioned. List the reader's own items ("Me") first and mark them "(YOU)".
+KEY POINTS
+Other important information (status updates, numbers, facts), one line each.
+
+OTHERS WILL DO
+Tasks for other people, with their name. One line each.
 
 EXPLAINED
-Jargon, acronyms, tools, and any idea that was discussed quickly or assumed background knowledge. Explain each in plain, simple language, and say how it relates to this meeting. This section matters most to the reader.
+Only the 1-3 terms or ideas the reader most likely didn't follow. One simple sentence each.
 
-THINGS TO FOLLOW UP
-Open questions, unclear points, or things the reader may want to ask about or confirm.
+ASK ABOUT
+Things still unclear at the END of the meeting that the reader may want to confirm, including names or words you couldn't make out.
 
-Be concise and specific. Use names, numbers, and dates from the transcript. Don't invent anything that isn't supported by the transcript."""
+Use names, numbers, and dates from the transcript. Don't invent anything that isn't supported by the transcript."""
 
 
 def _notes_via_claude_code(system, user_message):
