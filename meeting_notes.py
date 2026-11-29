@@ -46,7 +46,7 @@ os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")  # Whisper model d
 #   ollama       - a local Ollama model (fully offline, lower quality on small models)
 NOTES_ENGINE = os.getenv("NOTES_ENGINE", "claude-code")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3:mini")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b")
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
 # "en" handles mostly-English meetings with occasional Hindi words best; set to "auto" to let Whisper detect.
 WHISPER_LANGUAGE = os.getenv("WHISPER_LANGUAGE", "en")

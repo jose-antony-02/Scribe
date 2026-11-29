@@ -50,12 +50,11 @@ NO SUBSCRIPTION? FREE OFFLINE OPTION
 ------------------------------------
 
 1. Install Ollama: https://ollama.com/download
-2. In a terminal, run:  ollama pull qwen2.5:3b
-   (or a bigger model such as qwen2.5:7b if your PC has 16 GB of RAM or more)
-3. Add these two lines to your  .env  file in the Scribe folder:
+2. In a terminal, run:  ollama pull qwen3:4b
+3. Add this line to your  .env  file in the Scribe folder:
       NOTES_ENGINE=ollama
-      OLLAMA_MODEL=qwen2.5:3b
 The notes won't be as good as with the default option, but it's free and 100% offline.
+It is slow on PCs with 8 GB of RAM or less: notes can take 30 minutes or more.
 
 
 PROBLEMS?

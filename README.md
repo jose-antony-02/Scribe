@@ -97,7 +97,7 @@ To change settings, copy `.env.example` to `.env` and edit it.
 | `NOTES_ENGINE` | `claude-code` | `claude-code`: your logged-in AI agent, no API key.<br>`api`: the AI model's API, needs `ANTHROPIC_API_KEY`.<br>`ollama`: a local model, fully offline. |
 | `CLAUDE_CODE_MODEL` | *(your default)* | e.g. `opus`, `sonnet` |
 | `ANTHROPIC_API_KEY`, `CLAUDE_MODEL` | `claude-opus-5-5` | For `NOTES_ENGINE=api` |
-| `OLLAMA_MODEL` | `phi3:mini` | Any model from `ollama list`. `qwen2.5:3b` or larger is recommended |
+| `OLLAMA_MODEL` | `qwen3:4b` | Any model from `ollama list`. Smaller models such as `phi4-mini` are faster but miss tasks and owners. On 8 GB of RAM, `qwen3:4b` can take 30+ minutes per meeting |
 | `WHISPER_MODEL` | `small` | `tiny`, `base`, `small`, `medium`, `large-v3`. Bigger is more accurate but slower |
 | `WHISPER_LANGUAGE` | `en` | `en` for English with some Hindi, or `auto` |
 
