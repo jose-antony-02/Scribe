@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-11-29
+
+- The free offline option now uses `qwen3:4b` by default. Smaller models missed tasks and owners in testing.
+- The setup guide warns that the offline option is slow on PCs with 8 GB of RAM or less.
+
 ## 1.1.0 - 2026-11-28
 
 Fixes:
