@@ -1,5 +1,11 @@
 # 📝 Scribe: your meeting-notes agent
 
+![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
+![Transcription: local](https://img.shields.io/badge/transcription-local%20(Whisper)-2EA44F?style=flat-square)
+![Offline option](https://img.shields.io/badge/offline%20option-available-8957E5?style=flat-square)
+
+
 Scribe listens to your meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
 
 - **Nothing joins the call.** Scribe records what your PC hears, so no bot appears in the meeting.
