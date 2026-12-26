@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 - 2026-12-26
+
+- The app is now called Kenbun.
+- Updating from an earlier version: run `Setup Kenbun.bat` once to get the new desktop shortcut. Your `meetings` folder and `.env` keep working as they are.
+
 ## 1.1.1 - 2026-11-29
 
 - The free offline option now uses `qwen3:4b` by default. Smaller models missed tasks and owners in testing.
