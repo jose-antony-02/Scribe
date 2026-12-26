@@ -1,4 +1,4 @@
-"""Scribe: a meeting-notes agent. Records a meeting from this PC,
+"""Kenbun: a meeting-notes agent. Records a meeting from this PC,
 transcribes it locally, and turns it into notes.
 
 Usage:
@@ -149,7 +149,7 @@ def record(folder, max_seconds=None):
         for t in threads:
             t.start()
 
-        print("\nScribe is listening... press Ctrl+C when the meeting ends.\n")
+        print("\nKenbun is listening... press Ctrl+C when the meeting ends.\n")
         try:
             while True:
                 elapsed = time.monotonic() - start
@@ -230,7 +230,7 @@ def transcribe(folder):
 
 # -------------------------------------------------------------------- notes
 
-NOTES_SYSTEM_PROMPT = """You are Scribe, a meeting-notes agent. You turn meeting transcripts into notes for the person who recorded the meeting.
+NOTES_SYSTEM_PROMPT = """You are Kenbun, a meeting-notes agent. You turn meeting transcripts into notes for the person who recorded the meeting.
 
 The transcript was produced by speech recognition from two audio tracks:
 - "Me" is the person reading these notes (their microphone).
@@ -299,7 +299,7 @@ def _notes_via_claude_code(system, user_message):
     if os.getenv("CLAUDE_CODE_MODEL"):
         cmd += ["--model", os.environ["CLAUDE_CODE_MODEL"]]
     if claude.lower().endswith(".exe"):
-        # Replace the agent's own (coding) system prompt with Scribe's instructions.
+        # Replace the agent's own (coding) system prompt with Kenbun's instructions.
         cmd += ["--system-prompt", system]
         prompt = user_message
     else:
@@ -307,8 +307,8 @@ def _notes_via_claude_code(system, user_message):
         # instructions go in through stdin with the transcript instead.
         prompt = f"<instructions>\n{system}\n</instructions>\n\n{user_message}"
     # Run from an empty folder, so the agent doesn't pick up the project instructions, memory,
-    # or settings of whatever folder Scribe happens to sit inside.
-    work_dir = Path(tempfile.gettempdir()) / "scribe-notes"
+    # or settings of whatever folder Kenbun happens to sit inside.
+    work_dir = Path(tempfile.gettempdir()) / "kenbun-notes"
     work_dir.mkdir(exist_ok=True)
     result = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
                             encoding="utf-8", timeout=900, cwd=work_dir)
@@ -373,12 +373,12 @@ def make_notes(transcript, title, date_str):
                f"Reader's name: {READER_NAME or 'not given'}\n")
     message = f"{details}\n<transcript>\n{transcript}\n</transcript>"
 
-    print(f"\nScribe is writing your notes ({NOTES_ENGINE})...")
+    print(f"\nKenbun is writing your notes ({NOTES_ENGINE})...")
     draft = _write_checked(engine, NOTES_SYSTEM_PROMPT, message)
     if draft is None:
         raise RuntimeError("The AI agent didn't return notes (twice). Try again with --redo.")
     # Second pass: check the draft against the whole transcript so no task or decision is missed.
-    print("Scribe is double-checking the notes against the transcript...")
+    print("Kenbun is double-checking the notes against the transcript...")
     try:
         reviewed = _write_checked(engine, REVIEW_SYSTEM_PROMPT,
                                   f"{message}\n\n<draft_notes>\n{draft}\n</draft_notes>")
@@ -417,7 +417,7 @@ def process(folder, title, date_str):
     notes = make_notes(transcript, title, date_str)
     heading = f"{title} - {date_str}"
     notes_path = folder / "notes.txt"
-    notes_path.write_text(f"{heading}\n{'=' * len(heading)}\n\n{notes}\n\n- Taken by Scribe\n", encoding="utf-8")
+    notes_path.write_text(f"{heading}\n{'=' * len(heading)}\n\n{notes}\n\n- Taken by Kenbun\n", encoding="utf-8")
     print(f"\nNotes saved: {notes_path}")
     os.startfile(notes_path)  # open in Notepad
 
@@ -427,7 +427,7 @@ def main():
     parser.add_argument("--title", default="Meeting", help="title used in the notes and folder name")
     parser.add_argument("--redo", metavar="FOLDER", help="re-process an earlier recording folder")
     parser.add_argument("--test", action="store_true", help="record 5 seconds to check audio capture")
-    parser.add_argument("--version", action="version", version=f"Scribe {__version__}")
+    parser.add_argument("--version", action="version", version=f"Kenbun {__version__}")
     args = parser.parse_args()
 
     if args.redo:

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Scribe did not work as expected
+about: Something in Kenbun did not work as expected
 labels: bug
 ---
 
@@ -18,7 +18,7 @@ A short description of the problem.
 - Python version (`python --version`):
 - `NOTES_ENGINE` (claude-code, api or ollama):
 - `WHISPER_MODEL`:
-- Scribe version (`python meeting_notes.py --version`):
+- Kenbun version (`python meeting_notes.py --version`):
 
 **Anything else**
 Error text from the black window helps. Please remove names or private details first.

@@ -1,8 +1,8 @@
 @echo off
-title Scribe - setup
+title Kenbun - setup
 cd /d "%~dp0"
 echo.
-echo  ===== Setting up Scribe, your meeting-notes agent =====
+echo  ===== Setting up Kenbun, your meeting-notes agent =====
 echo.
 
 rem --- 1. Python -------------------------------------------------------------
@@ -29,11 +29,11 @@ echo  [OK] Packages installed
 
 nvidia-smi >nul 2>&1
 if errorlevel 1 (
-    echo  [i] No NVIDIA graphics card found - Scribe will transcribe on the CPU. Slower, but works.
+    echo  [i] No NVIDIA graphics card found - Kenbun will transcribe on the CPU. Slower, but works.
 ) else (
     echo  NVIDIA graphics card found - installing GPU support, about 1 GB...
     python -m pip install --quiet --disable-pip-version-check -r requirements-gpu.txt
-    if errorlevel 1 ( echo  [!] GPU support failed to install - Scribe will use the CPU instead. ) else ( echo  [OK] GPU support installed )
+    if errorlevel 1 ( echo  [!] GPU support failed to install - Kenbun will use the CPU instead. ) else ( echo  [OK] GPU support installed )
 )
 
 rem --- 3. Speech-recognition model --------------------------------------------
@@ -47,7 +47,7 @@ rem --- 4. Who writes the notes ------------------------------------------------
 echo.
 where claude >nul 2>&1
 if errorlevel 1 (
-    echo  [!] The AI agent is not installed. Scribe uses it to write the notes.
+    echo  [!] The AI agent is not installed. Kenbun uses it to write the notes.
     echo      Install it from https://claude.com/claude-code , then open a terminal,
     echo      type  claude  and log in once.
     echo      No subscription? See "HOW TO SET UP.txt" for the free offline option.
@@ -56,13 +56,13 @@ if errorlevel 1 (
 )
 
 rem --- 5. Desktop shortcut ---------------------------------------------------
-powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Scribe.lnk'); $s.TargetPath='%~dp0Start Scribe.bat'; $s.WorkingDirectory='%~dp0'; $s.Save()" >nul 2>&1
-if not errorlevel 1 echo  [OK] "Scribe" shortcut added to your desktop
+powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Kenbun.lnk'); $s.TargetPath='%~dp0Start Kenbun.bat'; $s.WorkingDirectory='%~dp0'; $s.Save()" >nul 2>&1
+if not errorlevel 1 echo  [OK] "Kenbun" shortcut added to your desktop
 
 echo.
 echo  ===== Done! =====
-echo  Before a meeting: double-click "Scribe" on your desktop.
-echo  After the meeting: press Ctrl+C in the Scribe window. Your notes open in Notepad.
+echo  Before a meeting: double-click "Kenbun" on your desktop.
+echo  After the meeting: press Ctrl+C in the Kenbun window. Your notes open in Notepad.
 
 :end
 echo.

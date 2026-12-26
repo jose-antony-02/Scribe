@@ -1,15 +1,15 @@
-# 📝 Scribe: your meeting-notes agent
+# 📝 Kenbun: your meeting-notes agent
 
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
 ![Transcription: local](https://img.shields.io/badge/transcription-local%20(Whisper)-2EA44F?style=flat-square)
-[![CI](https://github.com/jose-antony-02/Scribe/actions/workflows/ci.yml/badge.svg)](https://github.com/jose-antony-02/Scribe/actions/workflows/ci.yml)
+[![CI](https://github.com/jose-antony-02/Kenbun/actions/workflows/ci.yml/badge.svg)](https://github.com/jose-antony-02/Kenbun/actions/workflows/ci.yml)
 ![Offline option](https://img.shields.io/badge/offline%20option-available-8957E5?style=flat-square)
 
 
-Scribe listens to your meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
+Kenbun listens to your meetings on your Windows PC and writes the notes for you. You start it before the meeting and press **Ctrl+C** when the meeting ends. A minute later, your notes open in Notepad.
 
-- **Nothing joins the call.** Scribe records what your PC hears, so no bot appears in the meeting.
+- **Nothing joins the call.** Kenbun records what your PC hears, so no bot appears in the meeting.
 - **Your audio stays on your PC.** Transcription runs locally. Only the text transcript is sent to an AI model to write the notes, and with the offline option nothing leaves your PC at all.
 - **Short, and nothing of yours is missed.** Your own tasks come first and are never cut. The notes are double-checked against the whole transcript, and they explain jargon in plain words.
 
@@ -60,8 +60,8 @@ ASK ABOUT
 You need **Windows 10 or 11** and **Python 3.10+**. When installing Python, tick *"Add python.exe to PATH"*.
 
 1. Install [Claude Code](https://claude.com/claude-code), then run `claude` in a terminal once and log in. This needs a Claude Pro or Max plan. No plan? Use the [offline option](#settings).
-2. Download this repo (**Code → Download ZIP**, or a zip from **Releases**) and unzip it somewhere permanent, such as `Documents\Scribe`.
-3. Double-click **`Setup Scribe.bat`**. It installs everything, downloads the speech model (about 500 MB) and adds a **Scribe** shortcut to your desktop.
+2. Download this repo (**Code → Download ZIP**, or a zip from **Releases**) and unzip it somewhere permanent, such as `Documents\Kenbun`.
+3. Double-click **`Setup Kenbun.bat`**. It installs everything, downloads the speech model (about 500 MB) and adds a **Kenbun** shortcut to your desktop.
 4. Copy `.env.example` to `.env` and set `READER_NAME` to your first name, so tasks people give you by name land in your to-do list.
 
 Non-technical friends can follow **[HOW TO SET UP.txt](HOW%20TO%20SET%20UP.txt)**, which has the same steps in plain language.
@@ -71,9 +71,9 @@ Non-technical friends can follow **[HOW TO SET UP.txt](HOW%20TO%20SET%20UP.txt)*
 | When | What to do |
 |---|---|
 | Before the meeting | Put on **headphones** and join the call |
-| Meeting starts | Double-click **Scribe** on the desktop and type a title, or press Enter |
+| Meeting starts | Double-click **Kenbun** on the desktop and type a title, or press Enter |
 | During the meeting | Leave the black window open. You can minimise it, but don't close it with the ❌ |
-| Meeting ends | Click the Scribe window and press **Ctrl+C** |
+| Meeting ends | Click the Kenbun window and press **Ctrl+C** |
 | 1-2 minutes later | `notes.txt` opens in Notepad |
 
 Each meeting is saved in its own folder, `meetings\<date>_<time>_<title>\`:
@@ -117,12 +117,12 @@ To change settings, copy `.env.example` to `.env` and edit it.
 | Transcription is slow | No NVIDIA GPU means CPU transcription. Use `WHISPER_MODEL=base` for speed. |
 | "The AI agent failed" or "didn't return notes" | Run `claude` in a terminal and check that you're logged in. Your recording is saved, so re-run with `--redo`. |
 | "failed to allocate memory" | Your PC is low on memory. Restart it, then re-run with `--redo`. |
-| Recording crashes as soon as sound plays | Run `Setup Scribe.bat` again, so the current audio package (PyAudioWPatch) is installed. |
+| Recording crashes as soon as sound plays | Run `Setup Kenbun.bat` again, so the current audio package (PyAudioWPatch) is installed. |
 | Wrong words or names | Try `WHISPER_MODEL=medium`. |
 
 ## Sharing with someone
 
-Run `powershell -ExecutionPolicy Bypass -File build_release.ps1`. It builds `dist\Scribe-v<version>.zip` with only the program files, never your `.env` or `meetings`. Send them that zip.
+Run `powershell -ExecutionPolicy Bypass -File build_release.ps1`. It builds `dist\Kenbun-v<version>.zip` with only the program files, never your `.env` or `meetings`. Send them that zip.
 
 ## Privacy and consent
 
@@ -132,8 +132,8 @@ Recording a meeting can be subject to company policy and local law. **Tell the p
 
 ```
 meeting_notes.py       the whole agent: record → transcribe → notes
-Setup Scribe.bat       one-click installer (packages, model, desktop shortcut)
-Start Scribe.bat       launcher used by the desktop shortcut
+Setup Kenbun.bat       one-click installer (packages, model, desktop shortcut)
+Start Kenbun.bat       launcher used by the desktop shortcut
 HOW TO SET UP.txt      plain-language guide for non-technical users
 build_release.ps1      builds the shareable zip
 requirements*.txt      Python dependencies (GPU extras are separate)

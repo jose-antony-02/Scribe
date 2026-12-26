@@ -11,7 +11,7 @@ Fixes:
 
 - Recording no longer crashes when sound is playing. Both tracks are now recorded with PyAudioWPatch.
 - The notes no longer come out as chat, in Markdown, or with sections missing. The AI agent now gets the full instructions on Windows and runs with no tools, in an empty folder, with its memory off.
-- A reply that isn't notes is never saved. Scribe asks again, or keeps the first draft.
+- A reply that isn't notes is never saved. Kenbun asks again, or keeps the first draft.
 
 Better notes:
 
@@ -24,7 +24,7 @@ Better notes:
 
 ## 1.0.1 - 2026-11-28
 
-- Docs refer to meetings generically, since Scribe works with any meeting app.
+- Docs refer to meetings generically, since Kenbun works with any meeting app.
 - Docs describe the notes step as an AI model. The tool to install is named only in the setup steps.
 
 ## 1.0.0 - 2026-11-28
@@ -36,4 +36,4 @@ First release.
 - Writes the notes to `notes.txt` with these sections: summary, key points, decisions, action items (yours first), plain-language explanations of jargon, and things to follow up.
 - Three ways to write the notes: a logged-in AI assistant (default, no API key), an API key, or a local Ollama model (fully offline).
 - Handles mostly-English meetings with occasional Hindi words.
-- One-click setup (`Setup Scribe.bat`) with a desktop shortcut, and `--redo` to re-run the notes for an earlier recording.
+- One-click setup (`Setup Kenbun.bat`) with a desktop shortcut, and `--redo` to re-run the notes for an earlier recording.

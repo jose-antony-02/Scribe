@@ -1,7 +1,7 @@
-SCRIBE - YOUR MEETING-NOTES AGENT
+KENBUN - YOUR MEETING-NOTES AGENT
 =================================
 
-Scribe listens to your meetings on your laptop and writes short notes for you: a summary,
+Kenbun listens to your meetings on your laptop and writes short notes for you: a summary,
 your to-do list, decisions, key points, what others will do, simple explanations of any
 jargon, and things to ask about. Nothing joins the call, and the audio never leaves your PC.
 
@@ -18,16 +18,16 @@ SET UP (ONCE, ABOUT 15 MINUTES)
 2. Install Claude Code and log in
    https://claude.com/claude-code
    Then open a terminal (Start > type "cmd"), type  claude  and log in. You only do
-   this once. Scribe uses this AI agent to write the notes (you need a Pro or Max plan).
+   this once. Kenbun uses this AI agent to write the notes (you need a Pro or Max plan).
 
-3. Unzip this folder somewhere permanent, for example Documents\Scribe
+3. Unzip this folder somewhere permanent, for example Documents\Kenbun
    (not inside Downloads, where it may get deleted).
 
-4. Double-click  "Setup Scribe.bat"
-   It installs everything and puts a "Scribe" shortcut on your desktop.
+4. Double-click  "Setup Kenbun.bat"
+   It installs everything and puts a "Kenbun" shortcut on your desktop.
 
-5. Tell Scribe your name
-   In the Scribe folder, make a file called  .env  containing this line (with your name):
+5. Tell Kenbun your name
+   In the Kenbun folder, make a file called  .env  containing this line (with your name):
       READER_NAME=Priya
    Then anything people ask you to do by name goes in your to-do list.
 
@@ -36,12 +36,12 @@ EVERY MEETING
 -------------
 
 1. Put on headphones and join the meeting.
-2. Double-click "Scribe" on your desktop. Type a title, or just press Enter.
+2. Double-click "Kenbun" on your desktop. Type a title, or just press Enter.
 3. Leave the black window open; you can minimise it. Don't close it with the X.
-4. When the meeting ends, click the Scribe window and press  Ctrl+C.
+4. When the meeting ends, click the Kenbun window and press  Ctrl+C.
 5. Wait 1-2 minutes. Your notes open in Notepad.
 
-All meetings are saved in the "meetings" folder inside Scribe:
+All meetings are saved in the "meetings" folder inside Kenbun:
    notes.txt       the notes
    transcript.txt  everything that was said, with times
 
@@ -51,7 +51,7 @@ NO SUBSCRIPTION? FREE OFFLINE OPTION
 
 1. Install Ollama: https://ollama.com/download
 2. In a terminal, run:  ollama pull qwen3:4b
-3. Add this line to your  .env  file in the Scribe folder:
+3. Add this line to your  .env  file in the Kenbun folder:
       NOTES_ENGINE=ollama
 The notes won't be as good as with the default option, but it's free and 100% offline.
 It is slow on PCs with 8 GB of RAM or less: notes can take 30 minutes or more.
@@ -66,9 +66,9 @@ PROBLEMS?
 - Notes failed with "failed to allocate memory": your PC is low on memory. Restart it, then
   make the notes again (see below).
 - To make the notes again for a meeting you already recorded, open a terminal in the
-  Scribe folder and run (with your meeting's folder name):
+  Kenbun folder and run (with your meeting's folder name):
      python meeting_notes.py --redo "meetings\2026-11-23_1000_Meeting"
-- To check that audio is being recorded: open a terminal in the Scribe folder and run
+- To check that audio is being recorded: open a terminal in the Kenbun folder and run
      python meeting_notes.py --test
   while a YouTube video is playing.
 

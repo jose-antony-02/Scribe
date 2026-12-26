@@ -1,5 +1,5 @@
 @echo off
-title Scribe - meeting notes
+title Kenbun - meeting notes
 cd /d "%~dp0"
 set /p TITLE="Meeting title (Enter for 'Daily Meeting'): "
 if "%TITLE%"=="" set TITLE=Daily Meeting
