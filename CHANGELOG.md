@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-26
+
+- Kenbun has a logo, and the desktop shortcut now uses it as its icon. Run `Setup Kenbun.bat` once to get it.
+
 ## 1.2.0 - 2026-12-26
 
 - The app is now called Kenbun.
