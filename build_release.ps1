@@ -7,13 +7,14 @@ $version = (Select-String -Path "$root\meeting_notes.py" -Pattern '^__version__ 
 
 $files = @(
     "meeting_notes.py", "Setup Kenbun.bat", "Start Kenbun.bat", "HOW TO SET UP.txt",
-    "README.md", "CHANGELOG.md", "requirements.txt", "requirements-gpu.txt", ".env.example"
+    "README.md", "CHANGELOG.md", "requirements.txt", "requirements-gpu.txt", ".env.example",
+    "assets\kenbun.ico", "assets\kenbun.svg"
 )
 
 $stage = Join-Path $env:TEMP "kenbun_build\Kenbun"
 Remove-Item -Recurse -Force (Split-Path $stage) -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force $stage | Out-Null
-foreach ($f in $files) { Copy-Item (Join-Path $root $f) $stage }
+New-Item -ItemType Directory -Force "$stage\assets" | Out-Null
+foreach ($f in $files) { Copy-Item (Join-Path $root $f) (Join-Path $stage $f) }
 
 New-Item -ItemType Directory -Force "$root\dist" | Out-Null
 $zip = "$root\dist\Kenbun-v$version.zip"

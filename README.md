@@ -1,4 +1,8 @@
-# 📝 Kenbun: your meeting-notes agent
+<img src="assets/kenbun.svg" width="96" alt="Kenbun logo: an ear inside a gate">
+
+# Kenbun: your meeting-notes agent
+
+*Kenbun* (見聞) is Japanese for "seeing and hearing". The logo is an ear inside a gate, the two parts of 聞, "to hear".
 
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
@@ -138,4 +142,5 @@ HOW TO SET UP.txt      plain-language guide for non-technical users
 build_release.ps1      builds the shareable zip
 requirements*.txt      Python dependencies (GPU extras are separate)
 .env.example           settings template
+assets\                the logo and the shortcut icon
 ```

@@ -56,7 +56,7 @@ if errorlevel 1 (
 )
 
 rem --- 5. Desktop shortcut ---------------------------------------------------
-powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Kenbun.lnk'); $s.TargetPath='%~dp0Start Kenbun.bat'; $s.WorkingDirectory='%~dp0'; $s.Save()" >nul 2>&1
+powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Kenbun.lnk'); $s.TargetPath='%~dp0Start Kenbun.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0assets\kenbun.ico'; $s.Save()" >nul 2>&1
 if not errorlevel 1 echo  [OK] "Kenbun" shortcut added to your desktop
 
 echo.
