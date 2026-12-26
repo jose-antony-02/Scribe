@@ -1,4 +1,4 @@
-<img src="assets/kenbun.svg" width="96" alt="Kenbun logo: an ear inside a gate">
+<p align="center"><img src="assets/kenbun.svg" width="110" alt="Kenbun logo: an ear inside a gate"></p>
 
 # Kenbun: your meeting-notes agent
 
